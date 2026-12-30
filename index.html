@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-950">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#030712">
+<meta name="apple-mobile-web-app-title" content="CDN 27">
+<link rel="manifest" href="manifest.webmanifest">
+<title>CDN 27 - Fútbol 5 Arcade</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>html,body{margin:0;height:100%;background:#050b1a;color:#eaf0ff;font-family:system-ui,sans-serif}#ld{position:fixed;inset:0;display:grid;place-items:center;text-align:center}#ld b{display:block;font-size:20px;letter-spacing:.1em}#ld i{display:block;width:180px;height:6px;margin:14px auto 0;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}#ld i::after{content:'';display:block;height:100%;width:40%;background:#ffc400;animation:l 1s ease-in-out infinite alternate}@keyframes l{to{margin-left:60%}}</style>
+</head>
+<body>
+<div id="ld"><div><b>CDN 27</b><span>Cargando…</span><i></i></div></div>
+<script>
+/* El juego pesa más de lo que GitHub acepta en un solo archivo desde la web,
+   así que va en dos partes (cdn27.parte1.txt + cdn27.parte2.txt) y aquí se unen. */
+(function(){
+  var v='?v=16b';
+  Promise.all(['cdn27.parte1.txt','cdn27.parte2.txt'].map(function(f){ return fetch(f+v,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error(f+' '+r.status); return r.text(); }); }))
+  .then(function(p){ var html=p[0]+p[1]; document.open(); document.write(html); document.close(); })
+  .catch(function(e){ document.getElementById('ld').innerHTML='<div><b>No se pudo cargar el juego</b><span>'+e.message+'</span><br><br><button onclick="location.reload()">Reintentar</button></div>'; });
+})();
+</script>
+</body>
+</html>
